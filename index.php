@@ -12,11 +12,15 @@
 
 $courts = require_once __DIR__ . '/data/courts.php';
 
+require_once __DIR__ . '/src/Booking/FeeCalculator.php';
+
+$feeCalculator = new \App\Booking\FeeCalculator($courts);
+
 require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container mt-4">
-    
+
     <h1 class="mb-4">CourtBook</h1>
 
     <h3 class="mb-3">Available Courts</h3>
