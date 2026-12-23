@@ -16,18 +16,18 @@ require_once __DIR__ . '/includes/header.php';
 ?>
 
 <div class="container mt-4">
-
+    
     <h1 class="mb-4">CourtBook</h1>
 
-    <h3>Available Courts</h3>
+    <h3 class="mb-3">Available Courts</h3>
 
     <div class="row">
 
         <?php foreach ($courts as $court): ?>
 
-            <div class="col-md-4 mb-3">
+            <div class="col-md-6 mb-3">
 
-                <div class="card shadow-sm">
+                <div class="card shadow-sm h-100">
 
                     <div class="card-body">
 
@@ -35,23 +35,23 @@ require_once __DIR__ . '/includes/header.php';
                             <?= htmlspecialchars($court['name']) ?>
                         </h5>
 
-                        <p>
-                            Court ID:
+                        <p class="mb-2">
+                            <strong>Court ID:</strong>
                             <?= htmlspecialchars($court['id']) ?>
                         </p>
 
-                        <p>
-                            Type:
+                        <p class="mb-2">
+                            <strong>Type:</strong>
                             <?= htmlspecialchars($court['type']) ?>
                         </p>
 
-                        <p>
-                            Normal Rate:
+                        <p class="mb-2">
+                            <strong>Normal Rate:</strong>
                             RM <?= number_format($court['normalRate'], 2) ?>
                         </p>
 
-                        <p>
-                            Peak Rate:
+                        <p class="mb-0">
+                            <strong>Peak Rate:</strong>
                             RM <?= number_format($court['peakRate'], 2) ?>
                         </p>
 

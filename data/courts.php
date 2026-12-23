@@ -10,7 +10,7 @@
  */
 // Rates are in RM per hour. You may change the sample court.
 return [
-    'C01' => ['id' => 'C01', 'name' => 'Badminton A', 'type' => 'Badminton',
+    'C01' => ['id' => 'C01', 'name' => 'Badminton Court A', 'type' => 'Badminton',
               'normalRate' => 10.00, 'peakRate' => 15.00],
 
     'C02' => ['id' => 'C02', 'name' => 'Badminton Court B', 'type' => 'Badminton',
