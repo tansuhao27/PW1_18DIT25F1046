@@ -12,5 +12,16 @@
 return [
     'C01' => ['id' => 'C01', 'name' => 'Badminton A', 'type' => 'Badminton',
               'normalRate' => 10.00, 'peakRate' => 15.00],
-    // TODO: add at least FOUR (4) more courts
+
+    'C02' => ['id' => 'C02', 'name' => 'Badminton Court B', 'type' => 'Badminton',
+              'normalRate' => 10.00, 'peakRate' => 15.00],
+
+    'C03' => ['id' => 'C03', 'name' => 'Futsal Court A', 'type' => 'Futsal',
+              'normalRate' => 30.00, 'peakRate' => 45.00],
+
+    'C04' => ['id' => 'C04', 'name' => 'Basketball Court A', 'type' => 'Basketball',
+              'normalRate' => 20.00, 'peakRate' => 30.00],
+
+    'C05' => ['id' => 'C05', 'name' => 'Volleyball Court A', 'type' => 'Volleyball',
+              'normalRate' => 15.00, 'peakRate' => 25.00]
 ];
