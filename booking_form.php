@@ -11,6 +11,10 @@
 
 require_once __DIR__ . '/includes/config.php';
 
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
 $courts = require __DIR__ . '/data/courts.php';
 
 require_once __DIR__ . '/src/Booking/FeeCalculator.php';
@@ -37,6 +41,7 @@ $hours = '';
 
 $bookingFee = null;
 $successMessage = '';
+$errorMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -88,6 +93,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             );
 
             $successMessage = 'Booking fee calculated successfully.';
+
+            $_SESSION['cart'][] = [
+            'courtId' => $courtId,
+            'bookingDate' => $bookingDate,
+            'startTime' => $startTime,
+            'hours' => $hours,
+            'fee' => $bookingFee
+            ];
 
         } catch (InvalidArgumentException $e) {
 
@@ -195,8 +208,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </div>
 
         <button type="submit" name="submit" class="btn btn-primary">
-            Calculate Booking Fee
+            submit
         </button>
+
+        <?php if ($successMessage !== ''): ?>
+            <div class="alert alert-success mt-3 shadow-sm">
+                <?= htmlspecialchars($successMessage, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+        <?php endif; ?>
+
+
+        <?php if ($errorMessage !== ''): ?>
+            <div class="alert alert-danger mt-3 shadow-sm">
+                <?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?>
+            </div>
+        <?php endif; ?>
 
     </form>
 
