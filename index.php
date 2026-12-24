@@ -12,10 +12,19 @@
 
 require_once __DIR__ . '/includes/config.php';
 
+session_start();
+
+if (
+    !isset($_SESSION['logged_in']) ||
+    $_SESSION['logged_in'] !== true
+) {
+    header('Location: login.php');
+    exit;
+}
+
 $courts = require __DIR__ . '/data/courts.php';
 
 require_once __DIR__ . '/includes/header.php';
-
 ?>
 
 <div class="container mt-4">
