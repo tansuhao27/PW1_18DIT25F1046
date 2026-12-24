@@ -17,11 +17,15 @@ if (session_status() === PHP_SESSION_NONE) {
 
 $courts = require __DIR__ . '/data/courts.php';
 
+$preferredCourt = $_COOKIE['preferred_court'] ?? '';
+
+if (!isset($courts[$preferredCourt])) {
+    $preferredCourt = '';
+}
+
 require_once __DIR__ . '/src/Booking/FeeCalculator.php';
 
 $feeCalculator = new \App\Booking\FeeCalculator($courts);
-
-require_once __DIR__ . '/includes/header.php';
 
 ?>
 
@@ -34,14 +38,13 @@ $errors = [
     'hours' => ''
 ];
 
-$courtId = '';
+$courtId = $preferredCourt;
 $bookingDate = '';
 $startTime = '';
 $hours = '';
 
 $bookingFee = null;
 $successMessage = '';
-$errorMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
@@ -94,12 +97,19 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
             $successMessage = 'Booking fee calculated successfully.';
 
+            setcookie('preferred_court', $courtId, [
+                'expires' => time() + (30 * 24 * 60 * 60),
+                'path' => '/',
+                'httponly' => true,
+                'samesite' => 'Lax'
+            ]);
+
             $_SESSION['cart'][] = [
-            'courtId' => $courtId,
-            'bookingDate' => $bookingDate,
-            'startTime' => $startTime,
-            'hours' => $hours,
-            'fee' => $bookingFee
+                'courtId' => $courtId,
+                'bookingDate' => $bookingDate,
+                'startTime' => $startTime,
+                'hours' => $hours,
+                'fee' => $bookingFee
             ];
 
         } catch (InvalidArgumentException $e) {
@@ -116,6 +126,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 }
+
+require_once __DIR__ . '/includes/header.php';
+
 ?>
 
 <div class="container mt-4">
@@ -214,13 +227,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php if ($successMessage !== ''): ?>
             <div class="alert alert-success mt-3 shadow-sm">
                 <?= htmlspecialchars($successMessage, ENT_QUOTES, 'UTF-8') ?>
-            </div>
-        <?php endif; ?>
-
-
-        <?php if ($errorMessage !== ''): ?>
-            <div class="alert alert-danger mt-3 shadow-sm">
-                <?= htmlspecialchars($errorMessage, ENT_QUOTES, 'UTF-8') ?>
             </div>
         <?php endif; ?>
 
