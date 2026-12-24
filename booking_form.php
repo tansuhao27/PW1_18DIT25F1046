@@ -199,15 +199,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         </button>
 
     </form>
-    
-    <?php if ($bookingFee !== null): ?>
-    <div class="alert alert-success mt-3 shadow-sm">
-        <h5 class="mb-2">Booking Fee</h5>
-        <h3 class="mb-0">
-            RM <?= number_format($bookingFee, 2) ?>
-        </h3>
-    </div>
-<?php endif; ?>
 
 </div>
 
