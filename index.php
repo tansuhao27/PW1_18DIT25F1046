@@ -14,10 +14,6 @@ require_once __DIR__ . '/includes/config.php';
 
 $courts = require __DIR__ . '/data/courts.php';
 
-require_once __DIR__ . '/src/Booking/FeeCalculator.php';
-
-$feeCalculator = new \App\Booking\FeeCalculator($courts);
-
 require_once __DIR__ . '/includes/header.php';
 
 ?>
