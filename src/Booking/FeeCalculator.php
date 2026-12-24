@@ -27,35 +27,25 @@ class FeeCalculator
     ): float {
 
         if (!isset($this->courts[$courtId])) {
-            throw new \InvalidArgumentException(
-                "Invalid court ID."
-            );
+            throw new \InvalidArgumentException("Invalid court ID.");
         }
 
         if ($hours < 1 || $hours > 4) {
-            throw new \InvalidArgumentException(
-                "Booking duration must be 1 to 4 hours."
-            );
+            throw new \InvalidArgumentException("Booking duration must be 1 to 4 hours.");
         }
 
-        if (!preg_match('/^(?:[01][0-9]|2[0-3]):00$/', $startTime)) {
-            throw new \InvalidArgumentException(
-                "Invalid booking start time."
-            );
+       if (!preg_match('/^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/', $startTime)) {
+            throw new \InvalidArgumentException("Invalid booking start time.");
         }
 
         $startHour = (int) substr($startTime, 0, 2);
 
         if ($startHour < 8 || $startHour >= 22) {
-            throw new \InvalidArgumentException(
-                "Booking must start from 08:00."
-            );
+            throw new \InvalidArgumentException("Booking must start from 08:00.");
         }
 
         if (($startHour + $hours) > 22) {
-            throw new \InvalidArgumentException(
-                "Booking must end by 22:00."
-            );
+            throw new \InvalidArgumentException("Booking must end by 22:00.");
         }
 
         $court = $this->courts[$courtId];

@@ -14,10 +14,10 @@ return [
               'normalRate' => 10.00, 'peakRate' => 15.00],
 
     'C02' => ['id' => 'C02', 'name' => 'Badminton Court B', 'type' => 'Badminton',
-              'normalRate' => 10.00, 'peakRate' => 15.00],
+              'normalRate' => 15.00, 'peakRate' => 20.00],
 
     'C03' => ['id' => 'C03', 'name' => 'Futsal Court A', 'type' => 'Futsal',
-              'normalRate' => 30.00, 'peakRate' => 45.00],
+              'normalRate' => 25.00, 'peakRate' => 30.00],
 
     'C04' => ['id' => 'C04', 'name' => 'Basketball Court A', 'type' => 'Basketball',
               'normalRate' => 20.00, 'peakRate' => 30.00],
