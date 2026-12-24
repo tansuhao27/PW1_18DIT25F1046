@@ -38,13 +38,16 @@ class FeeCalculator
             throw new \InvalidArgumentException("Invalid booking start time.");
         }
 
-        $startHour = (int) substr($startTime, 0, 2);
+        $startMinutes = ((int) substr($startTime, 0, 2) * 60)
+              + (int) substr($startTime, 3, 2);
 
-        if ($startHour < 8 || $startHour >= 22) {
-            throw new \InvalidArgumentException("Booking must start from 08:00.");
+        $endMinutes = $startMinutes + ($hours * 60);
+
+        if ($startMinutes < 8 * 60 || $startMinutes >= 22 * 60) {
+             throw new \InvalidArgumentException("Booking must start from 08:00.");
         }
 
-        if (($startHour + $hours) > 22) {
+        if ($endMinutes > 22 * 60) {
             throw new \InvalidArgumentException("Booking must end by 22:00.");
         }
 
@@ -52,17 +55,17 @@ class FeeCalculator
 
         $totalFee = 0.0;
 
-        for ($currentHour = $startHour;
-             $currentHour < $startHour + $hours;
-             $currentHour++) {
+        for ($minute = $startMinutes; $minute < $endMinutes; $minute++) {
+
+            $currentHour = (int) floor($minute / 60);
 
             if ($currentHour >= 17 && $currentHour < 22) {
 
-                $totalFee += $court['peakRate'];
+                $totalFee += $court['peakRate'] / 60;
 
             } else {
 
-                $totalFee += $court['normalRate'];
+                $totalFee += $court['normalRate'] / 60;
 
             }
         }

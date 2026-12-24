@@ -45,6 +45,7 @@ $hours = '';
 
 $bookingFee = null;
 $successMessage = '';
+$errorMessage = '';
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
