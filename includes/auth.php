@@ -15,7 +15,6 @@ if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
 
-// Check whether user has logged in
 if (
     !isset($_SESSION['logged_in']) ||
     $_SESSION['logged_in'] !== true
@@ -24,19 +23,15 @@ if (
     exit;
 }
 
-// Set session timeout to 10 minutes
 $timeoutDuration = 600;
 
-// Check last activity
 if (
     isset($_SESSION['last_activity']) &&
     (time() - $_SESSION['last_activity']) >= $timeoutDuration
 ) {
 
-    // Clear session data
     $_SESSION = [];
 
-    // Delete session cookie
     if (ini_get('session.use_cookies')) {
         $params = session_get_cookie_params();
 
@@ -50,13 +45,10 @@ if (
         ]);
     }
 
-    // Destroy session
     session_destroy();
 
-    // Redirect to timeout message
     header('Location: login.php?status=timeout');
     exit;
 }
 
-// Update last activity time
 $_SESSION['last_activity'] = time();
