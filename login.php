@@ -16,8 +16,10 @@ session_start();
 $users = require __DIR__ . '/data/users.php';
 
 $error = '';
+if (isset($_GET['status']) && $_GET['status'] === 'timeout') {
+    $error = 'Your session has expired due to 10 minutes of inactivity. Please login again.';
+}
 
-// Initialise login attempts
 if (!isset($_SESSION['failed_attempts'])) {
     $_SESSION['failed_attempts'] = 0;
 }
@@ -26,16 +28,13 @@ if (!isset($_SESSION['lockout_until'])) {
     $_SESSION['lockout_until'] = 0;
 }
 
-// Check lockout time
 $remainingTime = max(0, $_SESSION['lockout_until'] - time());
 
-// Reset attempts after lockout expires
 if ($remainingTime === 0 && $_SESSION['lockout_until'] > 0) {
     $_SESSION['failed_attempts'] = 0;
     $_SESSION['lockout_until'] = 0;
 }
 
-// Process login form
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     if ($remainingTime > 0) {
@@ -48,7 +47,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
         $user = null;
 
-        // Find account using email
         foreach ($users as $account) {
             if ($account['email'] === $email) {
                 $user = $account;
@@ -56,41 +54,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
         }
 
-        // Verify password
         if ($user !== null && password_verify($password, $user['password'])) {
 
-            // Reset failed attempts
             $_SESSION['failed_attempts'] = 0;
             $_SESSION['lockout_until'] = 0;
 
-            // Regenerate session ID
             session_regenerate_id(true);
 
-            // Save login information
             $_SESSION['logged_in'] = true;
             $_SESSION['email'] = $email;
+            $_SESSION['last_activity'] = time();
 
-            // Redirect to main page
             header('Location: index.php');
             exit;
 
         } else {
 
-            // Increase failed attempts
             $_SESSION['failed_attempts']++;
 
-            // Lock account for 5 minutes after 3 failures
             if ($_SESSION['failed_attempts'] >= 3) {
                 $_SESSION['lockout_until'] = time() + 300;
             }
 
-            // Generic error message
             $error = 'Invalid email or password.';
         }
     }
 }
 
-// Update countdown
 $remainingTime = max(0, $_SESSION['lockout_until'] - time());
 
 require_once __DIR__ . '/includes/header.php';

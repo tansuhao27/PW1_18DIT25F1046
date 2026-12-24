@@ -10,17 +10,7 @@
  * Academic Session: Session II : 2026/2027
  */
 
-require_once __DIR__ . '/includes/config.php';
-
-session_start();
-
-if (
-    !isset($_SESSION['logged_in']) ||
-    $_SESSION['logged_in'] !== true
-) {
-    header('Location: login.php');
-    exit;
-}
+require_once __DIR__ . '/includes/auth.php';
 
 $courts = require __DIR__ . '/data/courts.php';
 
