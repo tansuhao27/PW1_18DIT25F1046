@@ -10,6 +10,6 @@ TODO: list THREE (3) made-up accounts. Do not use your real passwords.
 
 | E-mail | Password |
 |---|---|
-|  |  |
-|  |  |
-|  |  |
+|ali@gmail.com|ali@123|
+|ben@gmail.com|ben@456|
+|ivan@gmail.com|ivan@789|
